@@ -1,5 +1,7 @@
 # Installation Guide: tailscale-remotemcp
 
+*For skill version 2.0.0.*
+
 This guide walks through a complete **Windows → Windows** setup: one GPU workstation that runs MCP servers (the **provider**), and one or more ordinary machines that use them over Tailscale (the **consumers**).
 
 Every step has two routes, side by side:
@@ -337,7 +339,7 @@ Clone https://github.com/MushroomFleet/tailscale-remotemcp-skill and copy its ta
 
 Start a **new** Claude Code session afterwards, so the skill is picked up.
 
-> **Note:** the skill's own provider instructions are shorter than section 4 of this guide. Where they differ, follow this guide: the provider uses a servers file, `--allowed-host` and a scheduled task. Mention that to your agent, as the prompts below do.
+> **Note:** this guide matches skill version 2.0.0. Section 4 is the same provider setup the skill describes, written out in full for people setting up by hand. If you change one, change the other to match.
 
 ### 5.2 Check the connection
 
@@ -365,7 +367,7 @@ claude mcp list
 
 **Route B: Agent prompt**
 ```
-Use the tailscale-remotemcp skill. The provider was set up following INSTALLATION-GUIDE.md: mcp-proxy runs from a scheduled task using a --named-server-config file, with --allowed-host for the provider's DNS name, published with tailscale serve. Fill in the narwhallice entry in the registry (hostMode stdio-proxy, path /servers/narwhallice/mcp), then run the Step 2 probe and show me the tool list. If it works, record the tools and today's date, register it in Claude Code as narwhallice-remote at user scope, and show me `claude mcp list`. If the probe fails, use the troubleshooting table in INSTALLATION-GUIDE.md before changing anything.
+Use the tailscale-remotemcp skill. The provider's Step 1 host setup is done. Fill in the narwhallice entry in the registry (hostMode stdio-proxy, path /servers/narwhallice/mcp), then run the Step 2 probe and show me the tool list. If it works, record the tools and today's date, register it in Claude Code as narwhallice-remote at user scope, and show me `claude mcp list`. If the probe fails, use the troubleshooting table in INSTALLATION-GUIDE.md before changing anything.
 ```
 
 **Then exit Claude Code and start a new session.** Remote tools only load in sessions started after registration.
