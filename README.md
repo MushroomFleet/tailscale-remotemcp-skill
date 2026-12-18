@@ -78,7 +78,7 @@ The skill labels every command with the machine it runs on, and includes a failu
 - **Windows → Windows** is the tested setup.
 - **macOS clients** should work: use Tailscale's Standalone app, enable *Settings → CLI integration* so `tailscale` is on your PATH, and install PowerShell with `brew install powershell`. Untested.
 - **ChromeOS clients** should work from the Linux container with `pwsh` installed. Run Tailscale inside the container as well, because the Android app may not carry the container's traffic. Untested.
-- **macOS or Linux desktops:** give the installation guide to your agent and ask for the equivalent steps (for example `launchd` or `systemd` in place of the scheduled task).
+- **macOS or Linux desktops:** give [PROVIDER-INSTALLATION.md](PROVIDER-INSTALLATION.md) to your agent and ask for the equivalent steps (for example `launchd` or `systemd` in place of the scheduled task).
 
 ### Claude desktop app and claude.ai
 
@@ -98,7 +98,14 @@ Copy-Item -Recurse ./tailscale-remotemcp "$HOME/.claude/skills/"
 
 Then ask Claude Code to set up a remote MCP server, for example *"set up Narwhallice on the desktop with tailscale-remotemcp"*. The skill walks through host setup, probing and registration, and fills in the registry as it goes.
 
-**For a full step-by-step walkthrough, see [INSTALLATION-GUIDE.md](INSTALLATION-GUIDE.md).** It covers both machines from scratch, with two routes for every step: PowerShell commands to run yourself, or paste-ready prompts for an agent. It uses Narwhallice as a worked example, with notes on what to replace for other servers, and includes troubleshooting and uninstall steps.
+**For a full step-by-step walkthrough, use the two installation guides. Each machine has its own, so you can set up both sides in parallel, with one agent per machine:**
+
+- **[PROVIDER-INSTALLATION.md](PROVIDER-INSTALLATION.md):** the GPU workstation that runs the MCP servers.
+- **[CONSUMER-INSTALLATION.md](CONSUMER-INSTALLATION.md):** the non-GPU machine that uses them. It waits by itself until the provider is ready, so the two sides don't need to pass messages.
+
+Each step has two routes: PowerShell commands to run yourself, or paste-ready prompts for an agent. Each guide also has an all-in-one agent prompt. Both use Narwhallice as a worked example, with notes on what to replace for other servers, and a shared table of values the two sides must agree on. Both include troubleshooting and uninstall steps.
+
+Once setup is done, **[AGENTS-GUIDE.md](AGENTS-GUIDE.md)** explains how agents should use the remote tools day to day.
 
 ---
 
@@ -107,7 +114,7 @@ Then ask Claude Code to set up a remote MCP server, for example *"set up Narwhal
 - **Output files live on the desktop.** A file path returned by a remote tool is a desktop path. The tested approach shares the app's output folder read-only over the tailnet, and the laptop downloads each result from it. A server that returns files directly, or an SMB share, also works.
 - **Long renders can outlast default timeouts.** Music and video jobs can take minutes; prefer a server's submit-then-wait tools, or raise `MCP_TOOL_TIMEOUT` in Claude Code.
 - **Relayed connections are slower.** On mobile networks Tailscale often relays traffic through its DERP servers. Tool calls are tiny so this barely matters, but downloading finished audio will take longer. The preflight check tells you which you have.
-- **The desktop has to be awake and signed in.** Desktop apps such as Narwhallice only run after someone signs in, and the proxy starts at sign-in. If the desktop is offline, the skill reports it and stops. The installation guide covers options for restarts with nobody at the keyboard.
+- **The desktop has to be awake and signed in.** Desktop apps such as Narwhallice only run after someone signs in, and the proxy starts at sign-in. If the desktop is offline, the skill reports it and stops. The provider guide covers options for restarts with nobody at the keyboard.
 - **New tools need a new session.** After registering a server, start a new Claude Code session for its tools to appear.
 
 ---
@@ -138,7 +145,7 @@ Not yet tested: macOS, Linux or ChromeOS clients, non-Windows desktops, servers 
 - Adds sharing the output folder and downloading results to the laptop.
 - The probe makes a read-only tool call to confirm the server's token arrives.
 - Every command is labelled with the machine it runs on.
-- A larger failure guide, plus a separate [installation guide](INSTALLATION-GUIDE.md).
+- A larger failure guide, plus separate [provider](PROVIDER-INSTALLATION.md) and [consumer](CONSUMER-INSTALLATION.md) installation guides and an [agents guide](AGENTS-GUIDE.md).
 
 **1.0.0**
 - First release: architecture, registry, preflight, probe and registration.
