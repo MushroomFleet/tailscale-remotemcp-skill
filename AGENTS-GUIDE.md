@@ -2,7 +2,7 @@
 
 *For skill version 2.0.0. Written for AI agents, readable by humans.*
 
-This guide is for an agent that has been told to **use the `tailscale-remotemcp` skill** to work with MCP tools on a remote GPU workstation. It assumes setup is already finished and working (see [INSTALLATION-GUIDE.md](INSTALLATION-GUIDE.md)). It covers how to behave in a session: what to check first, how to call remote tools, how to bring results back, and what not to do.
+This guide is for an agent that has been told to **use the `tailscale-remotemcp` skill** to work with MCP tools on a remote GPU workstation. It assumes setup is already finished and working (see [PROVIDER-INSTALLATION.md](PROVIDER-INSTALLATION.md) and [CONSUMER-INSTALLATION.md](CONSUMER-INSTALLATION.md)). It covers how to behave in a session: what to check first, how to call remote tools, how to bring results back, and what not to do.
 
 > 🎵 **Worked example: Narwhallice.** Examples use Narwhallice, a local music-generation app, registered as `narwhallice-remote`. Anything in a 🎵 box or naming a Narwhallice tool is specific to that app. **For another server, substitute its registry entry and tool names.** The rules apply to every server.
 
